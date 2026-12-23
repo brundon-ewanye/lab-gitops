@@ -37,10 +37,33 @@ jobs:
           scan-ref: .
           severity: HIGH,CRITICAL
           exit-code: "1"
-      - name: Trivy, analyse de l'image du conteneur
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [validate, security]
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/brundon-ewanye/lab-demo:1.0.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build de l'image
+        run: docker build -t $IMAGE app
+      - name: Trivy, analyse de l'image construite
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: nginxinc/nginx-unprivileged:stable-alpine
+          image-ref: ghcr.io/brundon-ewanye/lab-demo:1.0.0
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+      - name: Connexion au registre ghcr.io
+        if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publication de l'image
+        if: github.ref == 'refs/heads/main'
+        run: docker push $IMAGE
