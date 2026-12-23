@@ -40,7 +40,7 @@ jobs:
       - name: Trivy, analyse de l'image du conteneur
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: nginxinc/nginx-unprivileged:1.27
+          image-ref: nginxinc/nginx-unprivileged:stable-alpine
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
