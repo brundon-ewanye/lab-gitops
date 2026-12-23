@@ -2,10 +2,10 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: demo
-  namespace: demo
+  namespace: {{ .Release.Namespace }}
 spec:
   rules:
-    - host: demo.lab.local
+    - host: {{ .Values.host }}
       http:
         paths:
           - path: /

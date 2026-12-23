@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/brundon-ewanye/lab-gitops.git
     targetRevision: main
-    path: k8s/demo
+    path: charts/demo
   destination:
     server: https://kubernetes.default.svc
     namespace: demo

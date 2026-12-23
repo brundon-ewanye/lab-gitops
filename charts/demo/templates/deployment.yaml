@@ -2,10 +2,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: demo
-  namespace: demo
+  namespace: {{ .Release.Namespace }}
   labels: { app: demo, owner: brundon }
 spec:
-  replicas: 3
+  replicas: {{ .Values.replicas }}
   selector:
     matchLabels: { app: demo }
   template:
@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: nginxinc/nginx-unprivileged:1.27
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           ports: [{ containerPort: 8080 }]
           resources:
             requests: { cpu: 50m, memory: 32Mi }
