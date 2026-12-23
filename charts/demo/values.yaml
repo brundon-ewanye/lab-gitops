@@ -1,5 +1,5 @@
 replicas: 3
 image:
-  repository: nginxinc/nginx-unprivileged
-  tag: "stable-alpine"
+  repository: ghcr.io/brundon-ewanye/lab-demo
+  tag: "1.0.0"
 host: demo.lab.local
