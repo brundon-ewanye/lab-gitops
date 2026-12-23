@@ -28,4 +28,9 @@ resource "helm_release" "argocd" {
   repository = "https://argoproj.github.io/argo-helm"
   chart      = "argo-cd"
   version    = "10.20.13"
+  values = [yamlencode({
+    dex            = { enabled = false }
+    notifications  = { enabled = false }
+    applicationSet = { enabled = false }
+  })]
 }
