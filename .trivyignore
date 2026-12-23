@@ -1,0 +1,7 @@
+# Risque accepté : le correctif nginx 1.30.7-r0 n'est pas encore dans l'image officielle.
+# Non exploitable ici : serveur statique HTTP/1.1 sur le port 8080, sans module mail, ni HTTP/2, ni HTTP/3.
+# L'exception expire seule le 2027-01-31 : l'image sera reconstruite avant.
+CVE-2026-113425 exp:2027-01-31
+CVE-2026-121810 exp:2027-01-31
+CVE-2026-123007 exp:2027-01-31
+CVE-2026-123633 exp:2027-01-31
