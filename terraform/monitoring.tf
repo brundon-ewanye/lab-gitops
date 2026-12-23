@@ -88,6 +88,11 @@ resource "helm_release" "grafana" {
           url       = "http://prometheus-server"
           access    = "proxy"
           isDefault = true
+          }, {
+          name   = "Loki"
+          type   = "loki"
+          url    = "http://loki:3100"
+          access = "proxy"
         }]
       }
     }
