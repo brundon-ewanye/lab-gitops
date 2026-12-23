@@ -1,0 +1,33 @@
+stages:
+  - validate
+  - security
+
+include:
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+terraform-validate:
+  stage: validate
+  image:
+    name: hashicorp/terraform:1.17.3
+    entrypoint: [""]
+  script:
+    - cd terraform
+    - terraform fmt -check -recursive
+    - terraform init -backend=false
+    - terraform validate
+
+helm-lint:
+  stage: validate
+  image:
+    name: alpine/helm:3.22.2
+    entrypoint: [""]
+  script:
+    - helm lint charts/demo
+
+trivy-config:
+  stage: security
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - trivy config --severity HIGH,CRITICAL --exit-code 1 .
